@@ -1,0 +1,75 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+
+    <style>
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<nav class="customDynamicNav"> </nav>
+<div class="customTemporaryCodeHolder"> </div>
+<br />
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+<pre># Windows Cmd Tip 1: dir (with flag s), explorer
+# LOOK FOR A BOOK USING 'DIR' AND OPEN THE DIRECTORY USING 'EXPLORER'
+
+D:\Cupboard\Education\Books>dir "*grow rich*" /s
+<i style="color: darkblue;"> Volume in drive D is New Volume
+ Volume Serial Number is A82F-720D
+
+ Directory of D:\Cupboard\Education\Books
+
+15-Aug-16  07:17 PM         1,260,395 Think and Grow Rich - Napoleon Hill.pdf
+               1 File(s)      1,260,395 bytes
+
+     Total Files Listed:
+               1 File(s)      1,260,395 bytes
+               0 Dir(s)  85,230,800,896 bytes free</i>
+
+D:\Cupboard\Education\Books>explorer D:\Cupboard\Education\Books
+
+# Windows Cmd Tip 2: Create a ".bat" file to set environment variables for the prompt. The ".bat" file can look like this:
+
+<i style="color: darkgreen;">set ROAMWARE_HOME=C:\Mobileum-CVS\RoamwareDeploy
+set CATALINA_HOME=%ROAMWARE_HOME%\admin\jakarta-tomcat-8.0.35
+
+set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_121
+set JRE_HOME=%JAVA_HOME%\jre
+set ANT_HOME=C:\Program Files\apache-ant-1.6.1
+
+set LD_LIBRARY_PATH=%ROAMWARE_HOME%\javalib;%ORACLE_HOME%\lib;%JAVA_HOME%\lib;%LD_LIBRARY_PATH%
+set PATH=%JAVA_HOME%\bin;%ANT_HOME%\bin;%CATALINA_HOME%\bin;%PATH%</i>
+
+# Windows Cmd Tip 3: Change your DOS/Command prompt
+
+1: If you're in Windows, go to the "DOS Prompt" or the "Command Prompt"
+2: Type. PROMPT. followed by the format characters for your new prompt.
+3: Press ENTER. Now your prompt has been changed to the argument you passed to the "prompt" command.
+</pre>

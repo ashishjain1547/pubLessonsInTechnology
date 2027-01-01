@@ -1,0 +1,231 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/follow-us-on-social-media.html",
+
+                success: function (result) {
+                    $("span.customTempCodeHolderForSocialMedia").html(result);
+                    $("div.customSocialMediaBtnsWrapper").html(
+                        $("span.customTempCodeHolderForSocialMedia div.customSocialMediaWrapper").html()
+                    );
+                }
+
+            });
+        });
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+
+    <style>
+        .customTempCodeHolderForSocialMedia {
+            display: none;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+
+i.ibb {
+background-color: black;
+color: white;
+display: block;
+}
+
+i.ibg {
+background-color: rgb(50, 50, 50);
+color: white;
+display: block;
+}
+
+i.ibgreen {
+    background-color: lawngreen;
+    color: black;
+    display: block;
+}
+
+i.ibr {
+    background-color: red;
+    color: white;
+    display: block;
+}
+    </style>
+</head>
+<div class="customTemporaryCodeHolder"> </div>
+<span class="customTempCodeHolderForSocialMedia"> </span>
+
+<nav class="customDynamicNav"> </nav> <br />
+<div class="customSocialMediaBtnsWrapper"> </div> <br />
+
+<pre>My VirtualBox version:
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-XYkdPlafFaA/YaGgmZ-D8aI/AAAAAAAAH1U/Jj-BJVXZJfA4pZk8EakzHzEW6NFvtQILACLcBGAsYHQ/s798/1-virtualbox%2Bversion.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="633" data-original-width="798"
+        src="https://1.bp.blogspot.com/-XYkdPlafFaA/YaGgmZ-D8aI/AAAAAAAAH1U/Jj-BJVXZJfA4pZk8EakzHzEW6NFvtQILACLcBGAsYHQ/s600/1-virtualbox%2Bversion.png" /></a>
+</div>
+
+So finally you have a Ubuntu-master machine running and an Ubuntu-slave machine running and both of them in VirtualBox. 
+But they are not talking to each other.
+By default if you do not set-up a separate NAT network, they will both be NAT'ed. 
+But they will be NAT'ed in isolated environment.
+
+For instance, I have got Ubuntu-master in one window. If I do an "ifconfig" and this is in VirtualBox. I see my IP address as 10.0.2.15.
+    
+In the other Window, I have Ubuntu-slave and I see my ip address using "ifconfig" and it is 10.0.2.15.
+    
+They both have the same address but they cannot talk to each other.
+
+10.0.2.15 is the default address that virtual box assigns to any machine that is set up for NAT.
+
+If we want these two machines to talk to each other and be NAT'ed, we have to set up a separate new NAT network.
+    
+Let's go to VirtualBox. Let's verify what we are discussing.
+Both of our VMs (two Ubuntu VMs) are set-up for NAT (which is default).
+    
+Open VirtualBox Manager. 
+Click on "Tools".
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-mCB6jCrvq9M/YaGgm_wiJYI/AAAAAAAAH1Y/5cknuyn8VCYjCVVXGT6fwallhcE3G2xHQCLcBGAsYHQ/s519/2-VBManager%2BTools.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="395" data-original-width="519"
+        src="https://1.bp.blogspot.com/-mCB6jCrvq9M/YaGgm_wiJYI/AAAAAAAAH1Y/5cknuyn8VCYjCVVXGT6fwallhcE3G2xHQCLcBGAsYHQ/s600/2-VBManager%2BTools.png" /></a>
+</div>
+
+Click on "Prefrences".
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-hmszUmTNlFo/YaGgnjzVE1I/AAAAAAAAH1c/9xRKlfhCZPUrpZBMsoHbTl6pm4v40Q8XACLcBGAsYHQ/s608/3-preferences.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="254" data-original-width="608"
+        src="https://1.bp.blogspot.com/-hmszUmTNlFo/YaGgnjzVE1I/AAAAAAAAH1c/9xRKlfhCZPUrpZBMsoHbTl6pm4v40Q8XACLcBGAsYHQ/s600/3-preferences.png" /></a>
+</div>
+
+Click on "Network".
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-0iYLM_J2t2c/YaGgnshwEgI/AAAAAAAAH1g/2pwhNROxpSw7PegVLV0FycnroJdCfhNVQCLcBGAsYHQ/s584/4-network%2Bpreferences%2Bin%2Btools.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="404" data-original-width="584"
+        src="https://1.bp.blogspot.com/-0iYLM_J2t2c/YaGgnshwEgI/AAAAAAAAH1g/2pwhNROxpSw7PegVLV0FycnroJdCfhNVQCLcBGAsYHQ/s600/4-network%2Bpreferences%2Bin%2Btools.png" /></a>
+</div>
+
+Click on "Plus" sign to create new NAT network. They call it "NATNetwork". 
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-TiZ2tEIM3sI/YaGgnnljuCI/AAAAAAAAH1k/l43xx0JrNtoHgKp8pla_sy_VFlY63HO6QCLcBGAsYHQ/s693/5-New%2BNAT%2BNetwork.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="423" data-original-width="693"
+        src="https://1.bp.blogspot.com/-TiZ2tEIM3sI/YaGgnnljuCI/AAAAAAAAH1k/l43xx0JrNtoHgKp8pla_sy_VFlY63HO6QCLcBGAsYHQ/s600/5-New%2BNAT%2BNetwork.png" /></a>
+</div>    
+
+Click on the gear icon to change the name to "TopGunNetwork" or "MyNATNetwork".
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-VlSm2--aFEc/YaGgoVwPHvI/AAAAAAAAH1s/YF5FH_RU9EkVPZWtWJ-AmYgphRqiTxF0QCLcBGAsYHQ/s700/6-edits%2Bselected%2BNAT%2BNetwork.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="396" data-original-width="700"
+        src="https://1.bp.blogspot.com/-VlSm2--aFEc/YaGgoVwPHvI/AAAAAAAAH1s/YF5FH_RU9EkVPZWtWJ-AmYgphRqiTxF0QCLcBGAsYHQ/s600/6-edits%2Bselected%2BNAT%2BNetwork.png" /></a>
+</div>
+
+Address Space --> Network CIDR: 192.168.100.0/24 
+We certainly want to support the DHCP.
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-m1NH7XBTHyU/YaGgoTk3EJI/AAAAAAAAH1o/LU19OqLcye8FCe9zP0J3V7kTr2UTzIdoQCLcBGAsYHQ/s338/7-NAT%2BNetwork%2BDetails.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="287" data-original-width="338"
+        src="https://1.bp.blogspot.com/-m1NH7XBTHyU/YaGgoTk3EJI/AAAAAAAAH1o/LU19OqLcye8FCe9zP0J3V7kTr2UTzIdoQCLcBGAsYHQ/s600/7-NAT%2BNetwork%2BDetails.png" /></a>
+</div>
+
+Next step is to add both Ubuntu-master and Ubuntu-slave to this new network. And they should be automatically assigned a new IP address in the 192.168.100.X space.
+
+I start with Ubuntu-master, I go to "Settings" of Kali. 
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-AnQ37rbOufE/YaGgoeGAB1I/AAAAAAAAH1w/Y1DCtmsGnQAE7el2nZ85VjUFpGhwbS5_QCLcBGAsYHQ/s621/8-ubuntu%2Bmaster%2Bvm%2Bsettings.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="366" data-original-width="621"
+        src="https://1.bp.blogspot.com/-AnQ37rbOufE/YaGgoeGAB1I/AAAAAAAAH1w/Y1DCtmsGnQAE7el2nZ85VjUFpGhwbS5_QCLcBGAsYHQ/s600/8-ubuntu%2Bmaster%2Bvm%2Bsettings.png" /></a>
+</div>
+
+I go to "Network". It says "Attached to:" -- "NAT" here. We are going to change its "Name" from the dropdown to "NAT Network" that was created by us a minute back.
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-suH-WzRZI40/YaGgpOE-9lI/AAAAAAAAH10/Y8MLTbatzAMSViywYx0eh8S0PocARjwOQCLcBGAsYHQ/s692/9-ubuntu%2Bmaster%2Bvm%2Bnetwork%2Bsettings.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="583" data-original-width="692"
+        src="https://1.bp.blogspot.com/-suH-WzRZI40/YaGgpOE-9lI/AAAAAAAAH10/Y8MLTbatzAMSViywYx0eh8S0PocARjwOQCLcBGAsYHQ/s600/9-ubuntu%2Bmaster%2Bvm%2Bnetwork%2Bsettings.png" /></a>
+</div>
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-JgcEqNWZaZg/YaGgmaHq32I/AAAAAAAAH1Q/7tyc_HP3o0QRvtQGc57m8hBA4hjRn2wxgCLcBGAsYHQ/s683/10-put%2Bubuntu%2Bmaster%2Bvm%2Bon%2Bour%2Bnew%2BNAT%2BNetwork.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="577" data-original-width="683"
+        src="https://1.bp.blogspot.com/-JgcEqNWZaZg/YaGgmaHq32I/AAAAAAAAH1Q/7tyc_HP3o0QRvtQGc57m8hBA4hjRn2wxgCLcBGAsYHQ/s600/10-put%2Bubuntu%2Bmaster%2Bvm%2Bon%2Bour%2Bnew%2BNAT%2BNetwork.png" /></a>
+</div>
+
+Do the same thing for Ubuntu-slave machine.
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-wbKTbIzGqLk/YaGgk5I5IhI/AAAAAAAAH1M/r0ppQFn8gxQ6gQOFDy2dtOe_i4smQ35IwCLcBGAsYHQ/s685/11-Similarly%2Bfor%2Bubuntu%2Bslave.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="575" data-original-width="685"
+        src="https://1.bp.blogspot.com/-wbKTbIzGqLk/YaGgk5I5IhI/AAAAAAAAH1M/r0ppQFn8gxQ6gQOFDy2dtOe_i4smQ35IwCLcBGAsYHQ/s600/11-Similarly%2Bfor%2Bubuntu%2Bslave.png" /></a>
+</div>
+
+Now, try doing "ifconfig" on Ubuntu-master: you get 192.168.100.4
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-xgqXfLtyRxU/YaGjuCNjUcI/AAAAAAAAH2U/aLJ_sEPqrWgGTuywcVLPQGP3eaY106DMgCLcBGAsYHQ/s1079/12-ifconfig%2Bmaster.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="618" data-original-width="1079"
+        src="https://1.bp.blogspot.com/-xgqXfLtyRxU/YaGjuCNjUcI/AAAAAAAAH2U/aLJ_sEPqrWgGTuywcVLPQGP3eaY106DMgCLcBGAsYHQ/s600/12-ifconfig%2Bmaster.png" /></a>
+</div>
+
+<i style="display: block; background-color: black; color: white;">
+master@master-VirtualBox:~$ ifconfig
+enp0s3: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.100.4  netmask 255.255.255.0  broadcast 192.168.100.255
+        inet6 fe80::9c46:b732:6918:fb34  prefixlen 64  scopeid 0x20&lt;link>
+        ether 08:00:27:ab:ba:4d  txqueuelen 1000  (Ethernet)
+        RX packets 28322  bytes 21509883 (21.5 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 21151  bytes 3096104 (3.0 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73&lt;UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10&lt;host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 16547  bytes 1408605 (1.4 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 16547  bytes 1408605 (1.4 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+</i>
+
+Ubuntu-slave becomes: 192.168.100.5
+<div class="separator" style="clear: both;"><a
+    href="https://1.bp.blogspot.com/-qp5_BjKuBJQ/YaGjuaBGROI/AAAAAAAAH2Y/l5W5j1xeIsELLZiCR8PAtZ_VdnRAqxGWwCLcBGAsYHQ/s1077/13-ifconfig%2Bslave.png"
+    style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="600"
+        data-original-height="624" data-original-width="1077"
+        src="https://1.bp.blogspot.com/-qp5_BjKuBJQ/YaGjuaBGROI/AAAAAAAAH2Y/l5W5j1xeIsELLZiCR8PAtZ_VdnRAqxGWwCLcBGAsYHQ/s600/13-ifconfig%2Bslave.png" /></a>
+</div>
+
+And trying pinging the machines from each other.
+You can also try and ping "google.com" and see that your internet access is also still there.
+</pre>
+
+

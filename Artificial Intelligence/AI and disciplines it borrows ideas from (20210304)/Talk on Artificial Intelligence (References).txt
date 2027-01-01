@@ -1,0 +1,10 @@
+References:
+1. http://www.sci.brooklyn.cuny.edu/~sklar/teaching/s10/cis20.2/notes/lecIV.1-notes.pdf
+
+2. Artificial Intelligence. A Modern Approach (Book, 3e, Stuart Russell, Peter Norvig)
+
+
+
+
+
+

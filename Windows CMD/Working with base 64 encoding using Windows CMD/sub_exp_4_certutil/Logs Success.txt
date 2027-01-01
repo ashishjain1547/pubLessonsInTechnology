@@ -1,0 +1,34 @@
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil
+CertUtil: -dump command completed successfully.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil -encode data.txt tmp.b64 && findstr /v /c:- tmp.b64 > data.b64
+DecodeFile returned The system cannot find the file specified. 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)
+CertUtil: -encode command FAILED: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)
+CertUtil: The system cannot find the file specified.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil -encode se4_1.txt tmp.b64 && findstr /v /c:- tmp.b64 > data.b64
+Input Length = 5
+Output Length = 66
+CertUtil: -encode command completed successfully.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil -encode se4_1.txt tmp2.b64
+Input Length = 5
+Output Length = 66
+CertUtil: -encode command completed successfully.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil -encode se4_3.zip tmp3.b64
+Input Length = 220
+Output Length = 362
+CertUtil: -encode command completed successfully.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil -decode data.b64 data.txt
+Input Length = 10
+Output Length = 5
+CertUtil: -decode command completed successfully.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>certutil -decode tmp3.b64 se4_4.zip
+Input Length = 362
+Output Length = 220
+CertUtil: -decode command completed successfully.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>

@@ -1,0 +1,209 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+    <style>
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<nav class="customDynamicNav"> </nav>
+<div class="customTemporaryCodeHolder"> </div>
+</br>
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+
+<div class="separator" style="clear: both; text-align: center;">
+    <a href="http://1.bp.blogspot.com/-6XixsHSuhXM/XR34E7-WrPI/AAAAAAAADuM/zYz5kk0XhnUNXUnS4KbFg7Ls2p_z2fbcwCK4BGAYYCw/s1600/2.png"
+        imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img border="0"
+            src="https://1.bp.blogspot.com/-6XixsHSuhXM/XR34E7-WrPI/AAAAAAAADuM/zYz5kk0XhnUNXUnS4KbFg7Ls2p_z2fbcwCK4BGAYYCw/s1600/2.png" /></a>
+</div>
+<br />
+
+<p>This is to demonstate the use of Flask CORS with AngularJS and jQuery while sending and receiving data.</p>
+<p></p>
+<b>Python server-side code:</b>
+<p></p>
+
+<p><code><pre>import json, requests</pre></code></p>
+<p><code><pre>from flask_cors import CORS, cross_origin</pre></code></p>
+<p><code><pre>from flask import Flask, request, Response, jsonify</pre></code></p>
+<p><code><pre></pre></code></p>
+<p><code><pre>app = Flask(__name__)</pre></code></p>
+<p><code><pre>cors = CORS(app)</pre></code></p>
+<p><code><pre>app.config['CORS_HEADERS'] = 'Content-Type'</pre></code></p>
+<p><code><pre></pre></code></p>
+<p><code><pre>@app.route("/getresponse", methods=['POST'])</pre></code></p>
+<p><code><pre>@cross_origin()</pre></code></p>
+<p><code><pre>def getResponse():</pre></code></p>
+<p><code><pre>    print("Content-Type: " + request.headers['Content-Type'])</pre></code></p>
+<p><code><pre>    username = "There"</pre></code></p>
+<p><code><pre>    if request.headers['Content-Type'] == 'text/plain':</pre></code></p>
+<p><code><pre>        return "Request from client is: " + request.data</pre></code></p>
+<p><code><pre></pre></code></p>
+<p><code><pre>    elif(request.headers['Content-Type'] == 'application/json' or request.headers['Content-Type'] == 'application/json; charset=utf-8'):</pre></code>
+</p>
+<p><code><pre>        # For C#: request.headers['Content-Type'] == 'application/json; charset=utf-8'</pre></code></p>
+<p><code><pre>        # For Python: request.headers['Content-Type'] == 'application/json'</pre></code></p>
+<p><code><pre>        # For AnularJS due to the "Content-Type" headers == 'application/json'</pre></code></p>
+<p><code><pre>        print("request.json: " + str(request.json))</pre></code></p>
+<p><code><pre>        username = request.json['username']</pre></code></p>
+<p><code><pre>		</pre></code></p>
+<p><code><pre>    elif request.headers['Content-Type'] == 'application/octet-stream':</pre></code></p>
+<p><code><pre>        f = open('./binary', 'wb')</pre></code></p>
+<p><code><pre>        f.write(request.data)</pre></code></p>
+<p><code><pre>        f.close()</pre></code></p>
+<p><code><pre>        print("Binary message written!")</pre></code></p>
+<p><code><pre>    </pre></code></p>
+<p><code><pre>    # For JavaScript and jQuery:</pre></code></p>
+<p><code><pre>    elif request.headers['Content-Type'] == 'application/x-www-form-urlencoded; charset=UTF-8':</pre></code>
+</p>
+<p><code><pre>        print(request.form['username'])</pre></code></p>
+<p><code><pre>        username = request.form['username']</pre></code></p>
+<p><code><pre></pre></code></p>
+<p><code><pre>    else:</pre></code></p>
+<p><code><pre>        return "415 Unsupported Media Type"</pre></code></p>
+<p><code><pre>    </pre></code></p>
+<p><code><pre>    rtnVal = "Hello %s !!" % (username)</pre></code></p>
+<p><code><pre>    return rtnVal</pre></code></p>
+<p><code><pre>  </pre></code></p>
+<p><code><pre>if __name__ == "__main__":</pre></code></p>
+<p><code><pre>    app.run(host = "0.0.0.0", port = 9000, debug = True)</pre></code></p>
+
+
+
+<p></p>
+<p>Setting "debug = True" helps in faster development as it restarts the Flask server automatically on changes in
+    the server code.</p>
+<p></p>
+<b>AngularJS client code (paste this code in VS Code as HTML file and press ALT+SHIFT+F for auto-formatting):</b>
+<p></p>
+<p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang="en"&gt;</p>
+<p>&lt;head&gt;</p>
+<p> &lt;title&gt;Demo&lt;/title&gt;</p>
+<p> &lt;meta charset="utf-8"&gt;</p>
+<p> &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</p>
+<p> &lt;link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css"&gt;</p>
+<p> &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"&gt;&lt;/script&gt;</p>
+<p> &lt;script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"&gt;&lt;/script&gt;</p>
+<p> &lt;script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"&gt;&lt;/script&gt;</p>
+<p>&lt;/head&gt;</p>
+<p></p>
+<p>&lt;body ng-app="myApp"&gt;</p>
+<p> &lt;div class="container" ng-controller="myCtrl"&gt; </p>
+<p> &lt;h3&gt;Select Username: &lt;/h3&gt;</p>
+<p> &lt;div class="radio"&gt;</p>
+<p> &lt;label&gt;&lt;input type="radio" name="username" ng-model="username" value="Jim"&gt;Jim Tyler&lt;/label&gt;
+</p>
+<p> &lt;/div&gt;</p>
+<p> &lt;div class="radio"&gt;</p>
+<p> &lt;label&gt;&lt;input type="radio" name="username" ng-model="username" value="John"&gt;John Ivy&lt;/label&gt;
+</p>
+<p> &lt;/div&gt;</p>
+<p> &lt;div class="radio"&gt;</p>
+<p> &lt;label&gt;&lt;input type="radio" name="username" ng-model="username" value="Jack"&gt;Jack
+    Harper&lt;/label&gt;</p>
+<p> &lt;/div&gt;</p>
+<p> &lt;button type="button" class="btn btn-default customLoadDataBtn" ng-click="showMessage()"&gt;Show
+    message!&lt;/button&gt;</p>
+<p> &lt;/div&gt;</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;script&gt;</p>
+<p> angular.module('myApp', [])</p>
+<p> .controller('myCtrl', ['$scope', '$window', '$http', function ($scope, $window, $http) {</p>
+<p></p>
+<p> $scope.count = 0;</p>
+<p> $scope.showMessage = function () {</p>
+<p> if (typeof ($scope.username) != "undefined") {</p>
+<p> /* This is the Ajax call using jQuery: </p>
+<p> $.ajax({</p>
+<p> url: 'http://127.0.0.1:9000/getresponse',</p>
+<p> method: 'POST',</p>
+<p> data: {</p>
+<p> "username": $scope.username</p>
+<p> },</p>
+<p> dataType: "text" // json OR text depending upon the output from Flask API</p>
+<p> })</p>
+<p> .done(function (response) {</p>
+<p> alert(response);</p>
+<p> })</p>
+<p> .fail(function (jqXHR, textStatus, errorThrown) {</p>
+<p> alert("jqXHR: " + JSON.stringify(jqXHR));</p>
+<p> });</p>
+<p> */</p>
+<p> // The following is using AngularJS:</p>
+<p> $http({</p>
+<p> url: "http://localhost:9000/getresponse",</p>
+<p> data: {</p>
+<p> "username": $scope.username</p>
+<p> },</p>
+<p> dataType: "json",</p>
+<p> method: "POST",</p>
+<p> headers: {</p>
+<p> "Content-Type": "application/json"</p>
+<p> }</p>
+<p> }).then(function (response) {</p>
+<p> console.log(response.data);</p>
+<p> alert(response.data);</p>
+<p> }, function (error) {</p>
+<p> $scope.error = error;</p>
+<p> console.log(error);</p>
+<p> alert(JSON.parse(error));</p>
+<p> });</p>
+<p> } else {</p>
+<p> $window.alert("No dataset selected.");</p>
+<p> }</p>
+<p> };</p>
+<p> }]);</p>
+<p>&lt;/script&gt;</p>
+<p>&lt;/html&gt;</p>
+
+<br>
+<pre>
+Notes:
+
+When you are sending data from the Flask service to the AngularJS code and it is a dictionary, then make sure you follow these steps:
+
+1. You are sending the response using "str()" and not "JSON.dumps()" in Python code.
+2. In the AngularJS handler for getting the response, you are formatting the response before consuming it as follows:
+    data = response.data.replace(/'/g, '"').replace(/nan/g, '"nan"');
+    
+If required you might need to do more formatting as follows:
+
+// preserve newlines, etc - use valid JSON
+data = data.replace(/\\n/g, "\\n")
+    .replace(/\\'/g, "\\'")
+    .replace(/\\"/g, '\\"')
+    .replace(/\\&/g, "\\&")
+    .replace(/\\r/g, "\\r")
+    .replace(/\\t/g, "\\t")
+    .replace(/\\b/g, "\\b")
+    .replace(/\\f/g, "\\f");
+// remove non-printable and other non-valid JSON chars
+data = data.replace(/[\u0000-\u0019]+/g, "");                       
+</pre>

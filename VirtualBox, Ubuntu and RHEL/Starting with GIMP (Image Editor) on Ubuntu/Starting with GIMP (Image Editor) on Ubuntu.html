@@ -1,0 +1,138 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/follow-us-on-social-media.html",
+
+                success: function (result) {
+                    $("span.customTempCodeHolderForSocialMedia").html(result);
+                    $("div.customSocialMediaBtnsWrapper").html(
+                        $("span.customTempCodeHolderForSocialMedia div.customSocialMediaWrapper").html()
+                    );
+                }
+
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+
+    <style>
+        .customTempCodeHolderForSocialMedia {
+            display: none;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<div class="customTemporaryCodeHolder"> </div>
+<span class="customTempCodeHolderForSocialMedia"> </span>
+
+<nav class="customDynamicNav"> </nav> <br />
+<div class="customSocialMediaBtnsWrapper"> </div> <br />
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+
+<pre><b>1. Checking GIMP installation</b>
+
+(base) ~/Desktop$ gimp
+
+<i style="color: red">Command 'gimp' not found, but can be installed with:
+
+sudo snap install gimp  # version 2.10.22, or
+sudo apt  install gimp  # version 2.10.18-1
+
+See 'snap info gimp' for additional versions.</i>
+
+<b>2. Installing GIMP from terminal</b>
+
+(base) ~/Desktop$ sudo snap install gimp
+
+<i style="color: green">[sudo] password for administrator: 
+gimp 2.10.22 from Snapcrafters installed</i>
+
+<b>3. Next, we launch the GIMP from terminal </b>
+
+(base) ~/Desktop$ gimp
+[error] cannot open locale definition file `en': No such file or directory
+gimp_check_updates_callback: loading of https://www.gimp.org/gimp_versions.json failed: Operation not supported
+...
+...
+...
+
+<b>4. Saving your work in GIMP</b>
+
+To save your work from GIMP as image, you need to use the "Export" option in the "File" option in horizontal tab at the top.
+If you try to save you work using "Save" instead of "Export", it tries to save it as an "XCF" file. XCF, short for eXperimental Computing Facility, is the native image format of the GIMP image-editing program.
+
+Keyboard shortcut for Export is: Ctrl + E
+
+Keyboard shortcut for 'Export As' is: Ctrl + Shift + E
+
+<b>5. Taking screenshot in Ubuntu</b>
+
+Ubuntu provides a "Screenshot" utility that works better than the Keyboard "Print Screen" key.
+"Print Screen" key saves the image in the "Pictures" directory and not in clipboard.
+While "Screenshot" utility allows you to have it on the clipboard and paste it in GIMP editor.
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-c7M5KaIstIE/YCN46tMceQI/AAAAAAAAGWE/jrin9eiec482rK6UsIDwSmqDAo_vW07zgCLcBGAsYHQ/s418/Screenshot%2BUtility%2Bin%2BUbuntu.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="335" data-original-width="418" src="https://1.bp.blogspot.com/-c7M5KaIstIE/YCN46tMceQI/AAAAAAAAGWE/jrin9eiec482rK6UsIDwSmqDAo_vW07zgCLcBGAsYHQ/s600/Screenshot%2BUtility%2Bin%2BUbuntu.png" width="600" /></a></div>
+
+<b>6. Cropping an image</b>
+
+The way to crop an image is by using the "Crop" tool:
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-hjeEMHBLXSY/YCN450qro0I/AAAAAAAAGV8/vqnuPV9AsTQ-ToAblsbaUiGJqLhMaRbbgCLcBGAsYHQ/s269/Crop%2Btool%2Bin%2BGIMP.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="176" data-original-width="269" src="https://1.bp.blogspot.com/-hjeEMHBLXSY/YCN450qro0I/AAAAAAAAGV8/vqnuPV9AsTQ-ToAblsbaUiGJqLhMaRbbgCLcBGAsYHQ/s600/Crop%2Btool%2Bin%2BGIMP.png" width="600" /></a></div>
+
+You select the "Crop" tool.
+Select the area in the image that you want to retain.
+Press enter to crop the selection.
+
+<b>7. Blacking out a region in an image</b>
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-1zi5Y_YU568/YCN453Log8I/AAAAAAAAGV4/Vy7Z9QeXWcMKcOGTcKdOcq-mAjaXyGMwgCLcBGAsYHQ/s350/Black%2Bout%2Ba%2Bregion%2Bin%2Ban%2Bimage%2B%2528Final%2BResult%2529.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="254" data-original-width="350" src="https://1.bp.blogspot.com/-1zi5Y_YU568/YCN453Log8I/AAAAAAAAGV4/Vy7Z9QeXWcMKcOGTcKdOcq-mAjaXyGMwgCLcBGAsYHQ/s600/Black%2Bout%2Ba%2Bregion%2Bin%2Ban%2Bimage%2B%2528Final%2BResult%2529.png" width="600" /></a></div>
+
+This is a trivial activity in MS Paint. Comes intuitively from Paint UI that you select a region, delete it and fill it using Bucket Fill.
+
+To black out a region in the image in GIMP:
+
+You would have to use one of the "Selection" tools from: Top Horizontal Bar With 'Tools' Menu.
+
+So the flow is: Tools -> Selection Tools -> Rectangle Select
+
+There are multiple "Select" options present such as "Rectangle", "Ellipse", "Free", "Foreground", "Fuzzy", etc.
+
+We choose "Rectangle Select" and then use the "Bucket Fill Tool" to black out the region.
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-t_CizGV_48s/YCN46UndvpI/AAAAAAAAGWA/k6wBAkNsEdkeUhucgbGFqMmeXZ2M9JfygCLcBGAsYHQ/s545/Bucket%2BFill%2BTool.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="545" data-original-width="299" height="600" src="https://1.bp.blogspot.com/-t_CizGV_48s/YCN46UndvpI/AAAAAAAAGWA/k6wBAkNsEdkeUhucgbGFqMmeXZ2M9JfygCLcBGAsYHQ/s600/Bucket%2BFill%2BTool.png" /></a></div>
+
+<div style="display: none;">Dated: 10 Feb 2021</div></pre>
+
+
+
+
+
+
+

@@ -1,0 +1,143 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+</head>
+
+<nav class="customDynamicNav">
+</nav>
+<div class="customTemporaryCodeHolder">
+</div>
+<br />
+<p>Getting started with Anaconda on "Ubuntu in VirtualBox" or "Linux on a hosted server":</p>
+<p></p>
+<p>Step 1: Install VirtualBox 6.0 or higher (by launching the .EXE file as administrator)</p>
+<p></p>
+<p>Step 2: Download the .ISO file for the latest "Ubuntu Desktop" (version used for this post: Ubuntu 18.04.2 LTS) from
+    here "https://ubuntu.com/download/desktop"</p>
+<p></p>
+<p>Step 3: Install Ubuntu as shown in this post
+    "https://survival8.blogspot.com/p/demonstrating-file-manager-in-virtualbox.html"</p>
+<p></p>
+<p>Step 4: Install Anaconda.</p>
+<p>Step 4.1. Download file "Anaconda3-2019.03-Linux-x86_64.sh" from here "https://www.anaconda.com/distribution/"</p>
+<p>Step 4.2. Copy-paste it onto the Ubuntu OS "Desktop" using "VirtualBox File Manager" as shown in the link in "Step
+    3".</p>
+<p>Step 4.3. Make the file executable: "chmod 777 Anaconda3-2019.03-Linux-x86_64.sh"</p>
+<p>Step 4.4. To install, run the Anaconda script: "bash Anaconda3-2019.03-Linux-x86_64.sh"</p>
+<p></p>
+<p>You will get this message on completion of installation:</p>
+<p></p>
+<p>=============================================</p>
+<p></p>
+<p>Environment modifying script:</p>
+<p>modified /home/ashish/.bashrc</p>
+<p></p>
+<p>==> For changes to take effect, close and re-open your current shell. <==</p> <p>
+</p>
+<p>If you'd prefer that conda's base environment not be activated on startup, </p>
+<p> set the auto_activate_base parameter to false: </p>
+<p></p>
+<p>conda config --set auto_activate_base false</p>
+<p></p>
+<p>Thank you for installing Anaconda3!</p>
+<p></p>
+<p>Anaconda and JetBrains are working together to bring you Anaconda-powered</p>
+<p>environments tightly integrated in the PyCharm IDE.</p>
+<p></p>
+<p>PyCharm for Anaconda is available at:</p>
+<p>https://www.anaconda.com/pycharm</p>
+<p></p>
+<p>=============================================</p>
+<p></p>
+<p>Step 4.5. Anaconda is perfectly set up, next we install "datatable" Python package that failed to install on "Windows
+    10".</p>
+<p></p>
+<p>(base) ashish@ashish-VirtualBox:~$ pip install datatable</p>
+<p>Collecting datatable</p>
+<p> Downloading
+    https://files.pythonhosted.org/packages/33/6b/02045aa871501bec23a17563c9fb70782fa5b152b2f03faaf1b147c667e0/datatable-0.8.0.tar.gz
+    (589kB)</p>
+<p> 100% |████████████████████████████████| 593kB 594kB/s </p>
+<p>Collecting typesentry>=0.2.6 (from datatable)</p>
+<p> Downloading
+    https://files.pythonhosted.org/packages/0f/37/3757249f05aac8a08d9742f9a35c17ab6895eb916b83bbf3a23eae6842b2/typesentry-0.2.7-py2.py3-none-any.whl
+</p>
+<p>Collecting blessed (from datatable)</p>
+<p> Downloading
+    https://files.pythonhosted.org/packages/3f/96/1915827a8e411613d364dd3a56ef1fbfab84ee878070a69c21b10b5ad1bb/blessed-1.15.0-py2.py3-none-any.whl
+    (60kB)</p>
+<p> 100% |████████████████████████████████| 61kB 454kB/s </p>
+<p>Requirement already satisfied: colorama>=0.3 in ./anaconda3/lib/python3.7/site-packages (from
+    typesentry>=0.2.6->datatable) (0.4.1)</p>
+<p>Requirement already satisfied: wcwidth>=0.1.4 in ./anaconda3/lib/python3.7/site-packages (from blessed->datatable)
+    (0.1.7)</p>
+<p>Requirement already satisfied: six>=1.9.0 in ./anaconda3/lib/python3.7/site-packages (from blessed->datatable)
+    (1.12.0)</p>
+<p>Building wheels for collected packages: datatable</p>
+<p> Building wheel for datatable (setup.py) ... done</p>
+<p> Stored in directory: /home/ashish/.cache/pip/wheels/47/50/a3/6503b34f8d609b7141cf5007634080171ee38513f0e602dffd</p>
+<p>Successfully built datatable</p>
+<p>Installing collected packages: typesentry, blessed, datatable</p>
+<p>Successfully installed blessed-1.15.0 datatable-0.8.0 typesentry-0.2.7</p>
+<p>(base) ashish@ashish-VirtualBox:~$ </p>
+<p></p>
+<p>Step 5. Setting up the environment in Linux on a hosted machine.</p>
+<p></p>
+<p>[admin@HOSTEDVM Downloads]$ ./Anaconda3-2019.03-Linux-x86_64.sh</p>
+<p></p>
+<p>#####</p>
+<p></p>
+<p>[/home/admin/anaconda3] >>></p>
+<p>PREFIX=/home/admin/anaconda3</p>
+<p>installing: python-3.7.3-h0371630_0 ...</p>
+<p>Python 3.7.3</p>
+<p>installing: conda-env-2.6.0-1 ...</p>
+<p>installing: blas-1.0-mkl ...</p>
+<p></p>
+<p>#####</p>
+<p></p>
+<p>AFTER INSTALLATION, IF 'conda' REMAINS AN UNIDENTIFIED COMMAND:</p>
+<p></p>
+<p>[admin@HOSTEDVM profile.d]$ source /home/admin/anaconda3/etc/profile.d/conda.sh</p>
+<p>[admin@HOSTEDVM profile.d]$</p>
+<p></p>
+<p>#####</p>
+<p></p>
+<p>IF 'python' IS STILL LOADING THE PREPACKAGED INSTALLATION OF PYTHON.</p>
+<p></p>
+<p>[admin@HOSTEDVM profile.d]$ conda info --envs</p>
+<p>WARNING: The conda.compat module is deprecated and will be removed in a future release.</p>
+<p># conda environments:</p>
+<p>#</p>
+<p>base * /home/admin/anaconda3</p>
+<p></p>
+<p>[admin@HOSTEDVM profile.d]$ conda activate base</p>
+<p>(base) [admin@HOSTEDVM profile.d]$ python</p>
+<p>Python 3.7.3 (default, Mar 27 2019, 22:11:17)</p>
+<p>[GCC 7.3.0] :: Anaconda, Inc. on linux</p>
+<p>Type "help", "copyright", "credits" or "license" for more information.</p>
+<p>>>></p>
+<p></p>
+<p>~~~ END ~~~</p>
+<p></p>

@@ -1,0 +1,29 @@
+1. This is the output file from 'certutil'. 
+2. This has character encoding base64.
+3. The file encoding is utf-8. 
+4. Maximum length of a line is 64.
+5. Base64 encoding usually has last few characters as "=". "=" represents padding.
+6. The first line in encoded file is: -----BEGIN CERTIFICATE-----
+7. Last line in encoded file is: -----END CERTIFICATE-----
+
+
+
+8.
+
+	This is what I did so far:
+
+	@ECHO OFF 
+	cd /filePath
+	certutil -encode sample.pdf B64.txt
+	type B64.txt | find /V "-----BEGIN CERTIFICATE-----" | find /V "-----END CERTIFICATE-----" > B64.txt
+	My question is:
+
+	Using the command find /V* how can I define the new line characters and remove them?
+
+	Is there a more efficient way to do this?
+
+	Can this also be done without assigning the base 64 as a variable? It turns out that the limit for variables is only around 9000 characters, and the base 64 I convert normally has 70,000 characters.
+
+	https://stackoverflow.com/questions/60389507/cmd-batch-encode-file-to-base-64-and-trim-characters-and-new-line
+	
+	

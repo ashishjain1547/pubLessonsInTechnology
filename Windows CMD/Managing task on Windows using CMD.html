@@ -1,0 +1,89 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/follow-us-on-social-media.html",
+
+                success: function (result) {
+                    $("span.customTempCodeHolderForSocialMedia").html(result);
+                    $("div.customSocialMediaBtnsWrapper").html(
+                        $("span.customTempCodeHolderForSocialMedia div.customSocialMediaWrapper").html()
+                    );
+                }
+
+            });
+        });
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+
+    <style>
+        .customTempCodeHolderForSocialMedia {
+            display: none;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+
+        i.ib {
+            color: blue;
+        }
+
+        i.ig {
+            color: green;
+        }
+
+    </style>
+</head>
+<div class="customTemporaryCodeHolder"> </div>
+<span class="customTempCodeHolderForSocialMedia"> </span>
+
+<nav class="customDynamicNav"> </nav> <br />
+<div class="customSocialMediaBtnsWrapper"> </div> <br />
+
+<pre class="">Managing task on Windows using CMD using "tasklist", "taskkill" and "findstr".
+
+<i class="ib">(base) CMD>tasklist | findstr "WINWORD*"</i>
+<i class="ig">WINWORD.EXE --  3164 Console --   7    251,092 K
+WINWORD.EXE --  9292 Console --   7    245,508 K
+WINWORD.EXE -- 13640 Console --   7    246,748 K
+WINWORD.EXE -- 10288 Console --   7    242,704 K
+WINWORD.EXE -- 19244 Console --   7    246,996 K
+WINWORD.EXE -- 18416 Console --   7    246,552 K
+WINWORD.EXE -- 12380 Console --   7    163,932 K</i>
+
+<i class="ib">(base) CMD>taskkill /F /PID 3164</i>
+<i class="ig">SUCCESS: The process with PID 3164 has been terminated.</i>
+
+<i class="ib">(base) CMD>taskkill /IM "WINWORD.exe" /F</i>
+<i class="ig">SUCCESS: The process "WINWORD.EXE" with PID 13640 has been terminated.
+SUCCESS: The process "WINWORD.EXE" with PID 10288 has been terminated.
+SUCCESS: The process "WINWORD.EXE" with PID 19244 has been terminated.
+SUCCESS: The process "WINWORD.EXE" with PID 18416 has been terminated.
+SUCCESS: The process "WINWORD.EXE" with PID 12380 has been terminated.</i>
+
+<span class="" style="display: none;">Tags: Technology,Windows CMD,</span>
+</pre>

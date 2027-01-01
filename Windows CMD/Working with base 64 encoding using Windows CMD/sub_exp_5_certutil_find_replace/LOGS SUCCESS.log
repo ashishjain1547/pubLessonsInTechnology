@@ -1,0 +1,68 @@
+Microsoft Windows [Version 10.0.18363.1016]
+(c) 2019 Microsoft Corporation. All rights reserved.
+
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>certutil -encode t3.zip e1.txt
+Input Length = 202
+Output Length = 338
+CertUtil: -encode command completed successfully.
+
+
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>certutil -encode "sorry" sorry.txt
+DecodeFile returned The system cannot find the file specified. 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)
+CertUtil: -encode command FAILED: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)
+CertUtil: The system cannot find the file specified.
+
+
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>certutil -decode e1.txt t4.zip
+Input Length = 338
+Output Length = 202
+CertUtil: -decode command completed successfully.
+
+
+
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>type e1.txt | find /V "-----BEGIN CERTIFICATE-----" | find /V "-----END CERTIFICATE-----"
+UEsDBBQAAAAAAEy8IVE3rlRbAgAAAAIAAAAGAAAAdDEudHh0dDFQSwMEFAAAAAAA
+TrwhUY3/XcICAAAAAgAAAAYAAAB0Mi50eHR0MlBLAQIUABQAAAAAAEy8IVE3rlRb
+AgAAAAIAAAAGAAAAAAAAAAEAIAAAAAAAAAB0MS50eHRQSwECFAAUAAAAAABOvCFR
+jf9dwgIAAAACAAAABgAAAAAAAAABACAAAAAmAAAAdDIudHh0UEsFBgAAAAACAAIA
+aAAAAEwAAAAAAA==
+
+
+
+
+
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>certutil -encodehex -f t3.zip e2.txt 0x40000001
+Input Length = 202
+Output Length = 272
+CertUtil: -encodehex command completed successfully.
+
+
+
+
+
+
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>certutil -decodehex e2.txt t5.zip 0x40000001
+CertUtil: -decodehex command FAILED: 0x8007000d (WIN32: 13 ERROR_INVALID_DATA)
+CertUtil: The data is invalid.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>Base64
+'Base64' is not recognized as an internal or external command,
+operable program or batch file.
+
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp\sub_exp_5_certutil_find_replace>
+
+
+

@@ -1,0 +1,4 @@
+certutil -encode sample.pdf B64.txt
+type B64.txt | find /V "-----BEGIN CERTIFICATE-----" | find /V "-----END CERTIFICATE-----" > B64.txt
+
+

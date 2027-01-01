@@ -1,0 +1,433 @@
+https://www.taniarascia.com/bits-bytes-bases-and-a-hex-dump-javascript/
+
+https://www.tcl.tk/man/tcl8.6/TclCmd/binary.htm
+
+https://en.wikipedia.org/wiki/Character_encoding
+
+	Windows:
+
+	Encoding.Convert – .NET API[17]
+	MultiByteToWideChar/WideCharToMultiByte – Convert from ANSI to Unicode & Unicode to ANSI[18]
+	cscvt – character set conversion tool[19]
+	enca – analyzes encodings for given text files.[20]
+
+
+
+
+https://en.wikipedia.org/wiki/Six-bit_character_code
+
+
+
+WORKED:
+	https://www.igorkromin.net/index.php/2017/04/26/base64-encode-or-decode-on-the-command-line-without-installing-extra-tools-on-linux-windows-or-macos/
+
+		certutil -encode data.txt tmp.b64 && findstr /v /c:- tmp.b64 > data.b64
+		certutil -decode tmp3.b64 se4_4.zip
+
+		The -f means "force overwrite". Otherwise you will get an error if the output file (encoded.txt above) already exists.
+		
+		However, this will format the output into the encoded.txt file as if it were a certificate PEM file, complete with BEGIN and END lines, and split lines at the character max. So you would need to do further processing in a batch scenario, and a bit of extra work if the strings are long at all.
+		
+		
+Linux
+ Encode a data file to Base64
+base64 data.txt > data.b64
+
+ Decode a Base64 file
+base64 -d data.b64 > data.txt
+
+
+macOS
+ Encode a data file to Base64
+base64 -i data.txt -o data.b64
+
+ Decode a Base64 file
+base64 -D -i data.b64 -o data.txt
+
+
+-i
+
+
+
+
+
+
+...
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>openssl
+OpenSSL>
+OpenSSL>
+OpenSSL> base64
+hello
+;
+aGVsbG8NCjsNCg==
+10612:error:02001015:system library:fopen:Is a directory:crypto\bio\bss_file.c:69:fopen('D:\bld\openssl_split_1585668072263\_h_env\Library/openssl.cnf','rb')
+10612:error:2006D002:BIO routines:BIO_new_file:system lib:crypto\bio\bss_file.c:78:
+^C
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>
+
+
+
+
+...
+
+
+7
+
+If you have OpenSSL for Windows installed you can use this to encode the string "Hello":
+
+echo | set /p="Hello" | openssl base64
+The | set /p= is to suppress the newline that echo usually outputs.
+
+This will produce the same result as the following in bash:
+
+echo -n 'Hello' | openssl base64
+
+https://stackoverflow.com/questions/37046771/base64-encode-string-command-line-windows
+
+
+
+...
+
+
+
+
+
+You can use the CERTUTIL command without installing external software (though it will need temp files):
+
+@echo off
+del /q /f "%temp%\b64"  >nul 2>nul
+del /q /f "%temp%\decoded"  >nul 2>nul
+
+set "base64string=YmFzZTY0c3RyaW5n"
+echo -----BEGIN CERTIFICATE----->"%temp%\b64"
+<nul set /p=%base64string% >>"%temp%\b64"
+echo -----END CERTIFICATE----->>"%temp%\b64"
+
+certutil /decode "%temp%\b64" "%temp%\decoded" >nul 2>nul
+
+
+for /f "useback tokens=* delims=" %%# in ("%temp%\decoded")  do set "decoded=%%#"
+echo %decoded%
+del /q /f "%temp%\b64"  >nul 2>nul
+del /q /f "%temp%\decoded"  >nul 2>nul
+You can also use powershell which will be slower despite there will be no temp files:
+
+set "base64string=YmFzZTY0c3RyaW5n"
+for /f "tokens=* delims=" %%# in ('powershell [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String("""%base64string%"""^)^)') do set "decoded=%%#"
+echo %decoded%
+You can try also with atob.bat :
+
+call atob.bat YmFzZTY0c3RyaW5n decoded
+echo %decoded%
+Or with base64.bat
+
+for /f "tokens=* delims=" %%# in ('base64.bat -decode YmFzZTY0c3RyaW5n') do set "decoded=%%#"
+echo %decoded% 
+
+
+https://stackoverflow.com/questions/42825938/base64-decoding-of-a-string-batch-file
+
+
+...
+
+
+
+
+
+
+
+
+
+https://www.dostips.com/forum/viewtopic.php?f=3&t=8521
+
+
+more tricks with certutil
+Moderator: DosItHelp
+
+
+Search this topic…
+11 posts • Page 1 of 1
+MessageAuthor
+npocmaka_
+Posts: 495
+Joined: 24 Jun 2013 17:10
+Location: Bulgaria
+Contact: Contact npocmaka_
+more tricks with certutil
+#1 Post by npocmaka_ » 26 Apr 2018 06:07
+
+Here the SO user showed me a not so well documented additional switch of the certutil -encodehex. So you can pass an additional number as a format flag. Here they are:
+
+certutil -encodehex -f strings64.exe strings12.hex 12 - one line HEX value without spaces , columns ,addresses
+certutil -encodehex -f strings64.exe strings5.hex 5 - without the addresses
+certutil -encodehex -f strings64.exe strings2.hex 2 - pure binary - pointless according to me.
+certutil -encodehex -f strings64.exe strings1.hex 1 - base64 without certificate headers
+certutil -encodehex -f strings64.exe strings0.hex 0 - base64 with certificate headers
+certutil -encodehex -f strings64.exe strings4.hex 4 - in columns with spaces , without the characters and the addresses
+certutil -encodehex -f strings64.exe strings7.hex 7 - base64 - X509 without headers (slightly bigger than the normal b64)
+certutil -encodehex -f strings64.exe strings8.hex 8 - base64 - x509 with headers
+
+I think these are all. I (still) don't know how X509 can be decoded.
+Top
+dbenham
+Expert
+Posts: 2386
+Joined: 12 Feb 2011 21:02
+Location: United States (east coast)
+Re: more tricks with certutil
+#2 Post by dbenham » 26 Apr 2018 09:31
+
+:shock:
+Wonderful - Thankyou :!: :D
+Top
+penpen
+Expert
+Posts: 1851
+Joined: 23 Jun 2013 06:15
+Location: Germany
+Re: more tricks with certutil
+#3 Post by penpen » 22 May 2018 16:00
+
+I just noticed that "certutil -encodehex -f strings64.exe strings8.hex 8" doesn't give "base64 - x509 with headers", but does the same as "number 4" ("in columns with spaces , without the characters and the addresses") at least on my win10.
+
+penpen
+Top
+dbenham
+Expert
+Posts: 2386
+Joined: 12 Feb 2011 21:02
+Location: United States (east coast)
+Re: more tricks with certutil
+#4 Post by dbenham » 03 Sep 2018 10:55
+
+I ran a bunch of tests on Windows 10 with various flavors of -encodehex, and here is what I found.
+
+General notes
+
+CERTUTIL has a surprisingly low limit to the size file it can encode/decode. I'm not sure about the exact value, but the encode limit is only in the tens of millions range.
+
+CERTUTIL accepts both decimal and hex notation for the type argument, but not octal.
+Hex values must be prefixed with 0x
+Since octal is not recognized, it is safe to prefix any decimal value with zeros.
+
+The type argument seems to be flag based, but in a very freaky, inscrutable way - the meaning of low bits changes depending on the value of other bits. but the top two high order bits have a constant meaning:
+
+0x40000000 bit - The output is encoded on a single line, without any line terminator.
+Depending on the format, the result may not be able to be decoded with CERTUTIL.
+Documentation states this flag is not supported by XP.
+
+0x80000000 bit - Use \n line terminators instead of \r\n
+Note that CERTUTIL only accepts positive numbers, so the type value cannot be computed by SET /A, else it will be converted into a negative value.
+It is best to specify a type with this flag using hex.
+
+The 0x80000000 and 0x40000000 bits can be ORed with any of the values documented below.
+
+Unless the 0x40000000 bit is set, any -encodehex result can be decoded using either -decode or -decodehex (whichever is appropriate).
+
+Hex Formats
+
+Generally, each line of output represents 16 bytes of input (except for the last line). The hex pairs are delimited by spaces, with two spaces between the 8th and 9th bytes.
+
+If the 1 bit is set, then 3 spaces are appended to each line, followed by the ASCII string representation, with control codes and non-ASCII bytes represented as dots.
+
+If the 2 bit is set, then the hex address is prepended. The address is always represented with at least 4 hex digits (possibly left 0 padded), and followed by a <TAB> character.
+
+0x4 - Formatted hex only
+0x5 - Formatted hex + trailing ASCII
+0x8 - Formatted hex only (same as 0x4)
+0xA - Formatted hex + prepended address
+0xB - Formatted hex + prepended address + trailing ASCII
+0xC - Raw hex on a single line, without any spaces between bytes (not supported by XP)
+
+Base 64 formats
+
+Generally all encodings are identical, with 64 bytes per line in the output, and = padding appended as needed, regardless which type is chosen. The only thing that changes is the format of the beginning/ending headers. The only exception is the undocumented 0xD type.
+
+0x0 - Certificate headers
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+
+0x1 - No headers
+
+0x3 - Request headers
+-----BEGIN NEW CERTIFICATE REQUEST-----
+-----END NEW CERTIFICATE REQUEST-----
+
+0x6 - No headers (same as 0x1)
+
+0x7 - No headers (same as 0x1)
+
+0x9 - X.509 CRL headers. Note that no encryption is done, it simply changes the header.
+-----BEGIN X509 CRL-----
+-----END X509 CRL-----
+
+0xD - No headers, base64url format
+Index 62 is represented as - (dash) instead of +
+Index 63 is represented as _ (underscore) instead of /
+No = padding at the end
+
+
+Dave Benham
+Top
+ShadowThief
+Expert
+Posts: 980
+Joined: 06 Sep 2013 21:28
+Location: Virginia, United States
+Re: more tricks with certutil
+#5 Post by ShadowThief » 03 Sep 2018 19:42
+
+dbenham wrote: ↑03 Sep 2018 10:55
+CERTUTIL has a surprisingly low limit to the size file it can encode/decode. I'm not sure about the exact value, but the encode limit is only in the tens of millions range.
+Through trial and error, I've determined that the limit is 74472684 bytes. I'm guessing that there's an output file size threshold of 100000000 bytes.
+Top
+Squashman
+Expert
+Posts: 4186
+Joined: 23 Dec 2011 13:59
+Re: more tricks with certutil
+#6 Post by Squashman » 03 Sep 2018 20:42
+
+ShadowThief wrote: ↑03 Sep 2018 19:42
+dbenham wrote: ↑03 Sep 2018 10:55
+CERTUTIL has a surprisingly low limit to the size file it can encode/decode. I'm not sure about the exact value, but the encode limit is only in the tens of millions range.
+Through trial and error, I've determined that the limit is 74472684 bytes. I'm guessing that there's an output file size threshold of 100000000 bytes.
+I thought I remember reading somewhere it was roughly 75MB.
+Top
+ShadowThief
+Expert
+Posts: 980
+Joined: 06 Sep 2013 21:28
+Location: Virginia, United States
+Re: more tricks with certutil
+#7 Post by ShadowThief » 03 Sep 2018 22:20
+
+Image
+
+It's possible that your mileage may vary, but I don't know why it would.
+Top
+dbenham
+Expert
+Posts: 2386
+Joined: 12 Feb 2011 21:02
+Location: United States (east coast)
+Re: more tricks with certutil
+#8 Post by dbenham » 03 Sep 2018 23:24
+
+ShadowThief wrote: ↑03 Sep 2018 22:20
+It's possible that your mileage may vary, but I don't know why it would.
+Mine varied :twisted:
+
+I tried to use encodehex instead of encode, and it failed well before 74 MB,
+Top
+dbenham
+Expert
+Posts: 2386
+Joined: 12 Feb 2011 21:02
+Location: United States (east coast)
+Re: more tricks with certutil
+#9 Post by dbenham » 04 Sep 2018 13:55
+
+I've posted a convenient HEXDUMP.BAT utility that utilizes these "new" CERTUTIL -encodeHex formatting options at viewtopic.php?f=3&t=8816
+
+
+Dave Benham
+Top
+ShadowThief
+Expert
+Posts: 980
+Joined: 06 Sep 2013 21:28
+Location: Virginia, United States
+Re: more tricks with certutil
+#10 Post by ShadowThief » 04 Sep 2018 17:00
+
+dbenham wrote: ↑03 Sep 2018 23:24
+ShadowThief wrote: ↑03 Sep 2018 22:20
+It's possible that your mileage may vary, but I don't know why it would.
+Mine varied :twisted:
+
+I tried to use encodehex instead of encode, and it failed well before 74 MB,
+Indeed. It seems that the limit for encodehex is 21510272 bytes.
+Top
+npocmaka_
+Posts: 495
+Joined: 24 Jun 2013 17:10
+Location: Bulgaria
+Contact: Contact npocmaka_
+Re: more tricks with certutil
+#11 Post by npocmaka_ » 28 Apr 2020 02:28
+
+downloading files with certutil is no more possible:
+CODE: SELECT ALL
+
+certutil.exe -urlcache -split -f "https://download.sysinternals.com/files/PSTools.zip" pstools.zip
+As certutil has access to sensitive directories it was able to download (and overwrite) files in system directories this way of downloading is now taken as thread:
+Threat detected: Trojan:Win32/Ceprolad.A
+Alert level: Severe
+:(
+
+Though I think is still possible to be used for bad things with -decode or -decodehex and with a file downloaded with CURL or BitsAdmin.
+Top
+11 posts • Page 1 of 1
+
+
+
+...
+
+https://stackoverflow.com/questions/60389507/cmd-batch-encode-file-to-base-64-and-trim-characters-and-new-line
+
+
+...
+
+
+$ openssl enc -base64 <<< 'Hello, World!'
+SGVsbG8sIFdvcmxkIQo=
+$ openssl enc -base64 -d <<< SGVsbG8sIFdvcmxkIQo=
+Hello, World!
+
+https://askubuntu.com/questions/178521/how-can-i-decode-a-base64-string-from-the-command-line
+
+...
+
+https://askubuntu.com/questions/907540/how-to-decode-an-image-string-using-base64-in-command-line
+
+...
+
+https://askubuntu.com/questions/694216/base64-encode-is-giving-ambigious-results
+
+...
+
+
+
+$ echo 'bmVvNGo6QE4=' | base64 --decode
+neo4j:@N
+
+https://askubuntu.com/questions/680218/why-is-there-an-inconsistency-in-base64-output
+
+...
+
+Using base64 to decode a file
+The -d or –decode flag tells base64 it’s decoding data (on a Mac -d is a debugging flag, so it’s -D and –decode instead). In the examples below, I’ve used –decode, but you can use -d or -D instead.
+
+To decode the file at /tmp/encoded.txt do this:
+
+base64 --decode /tmp/encoded.txt
+
+
+https://electrictoolbox.com/base64-decode-command-line/
+
+...
+
+https://www.proxoft.com/base64.aspx
+
+...
+
+https://www.base64code.com/knowledgebase/base64-example-in-windows-batch/
+
+...
+
+https://www.base64decode.net/linux-base64-decode
+
+...
+

@@ -1,0 +1,123 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/follow-us-on-social-media.html",
+
+                success: function (result) {
+                    $("span.customTempCodeHolderForSocialMedia").html(result);
+                    $("div.customSocialMediaBtnsWrapper").html(
+                        $("span.customTempCodeHolderForSocialMedia div.customSocialMediaWrapper").html()
+                    );
+                }
+
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+
+    <style>
+        .customTempCodeHolderForSocialMedia {
+            display: none;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<div class="customTemporaryCodeHolder"> </div>
+<span class="customTempCodeHolderForSocialMedia"> </span>
+
+<nav class="customDynamicNav"> </nav> <br />
+<div class="customSocialMediaBtnsWrapper"> </div> <br />
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+
+<pre>We have a zip file "input1.zip" that we will turn into "output1.txt" using base-64 encoding:
+
+C:\Users\Ashish\Desktop\e5><i style="color: blue">certutil -encode input1.zip output1.txt </i>
+
+<i style="color: green">Input Length = 202
+Output Length = 338
+CertUtil: -encode command completed successfully. </i>
+
+Notes about "output1.txt":
+1. This is the output file from 'certutil'. 
+2. This has character encoding base64.
+3. The file encoding is utf-8. 
+4. Maximum length of a line is 64.
+5. Base64 encoding usually has last few characters as "=". "=" represents padding.
+6. The first line in encoded file is: -----BEGIN CERTIFICATE-----
+7. Last line in encoded file is: -----END CERTIFICATE-----
+
+
+C:\Users\Ashish\Desktop\e5><i style="color: blue">certutil -decode output1.txt input2.zip</i>
+<i style="color: green">Input Length = 338
+Output Length = 202
+CertUtil: -decode command completed successfully.</i>
+
+Contents of "output1.txt" with header and footer:
+
+<i style="color: green">-----BEGIN CERTIFICATE-----
+UEsDBBQAAAAAAEy8IVE3rlRbAgAAAAIAAAAGAAAAdDEudHh0dDFQSwMEFAAAAAAA
+TrwhUY3/XcICAAAAAgAAAAYAAAB0Mi50eHR0MlBLAQIUABQAAAAAAEy8IVE3rlRb
+AgAAAAIAAAAGAAAAAAAAAAEAIAAAAAAAAAB0MS50eHRQSwECFAAUAAAAAABOvCFR
+jf9dwgIAAAACAAAABgAAAAAAAAABACAAAAAmAAAAdDIudHh0UEsFBgAAAAACAAIA
+aAAAAEwAAAAAAA==
+-----END CERTIFICATE-----</i>
+
+Contents of "output1.txt" without header and footer:
+
+C:\Users\Ashish\Desktop\e5><i style="color: blue">type output1.txt | find /V "-----BEGIN CERTIFICATE-----" | find /V "-----END CERTIFICATE-----"</i>
+
+<i style="color: green">UEsDBBQAAAAAAEy8IVE3rlRbAgAAAAIAAAAGAAAAdDEudHh0dDFQSwMEFAAAAAAA
+TrwhUY3/XcICAAAAAgAAAAYAAAB0Mi50eHR0MlBLAQIUABQAAAAAAEy8IVE3rlRb
+AgAAAAIAAAAGAAAAAAAAAAEAIAAAAAAAAAB0MS50eHRQSwECFAAUAAAAAABOvCFR
+jf9dwgIAAAACAAAABgAAAAAAAAABACAAAAAmAAAAdDIudHh0UEsFBgAAAAACAAIA
+aAAAAEwAAAAAAA==</i>
+
+Encoding input file without header and footer:
+
+C:\Users\Ashish\Desktop\e5><i style="color: blue">certutil -encodehex -f input1.zip output2.txt 0x40000001</i>
+
+<i style="color: green">Input Length = 202
+Output Length = 272
+CertUtil: -encodehex command completed successfully.</i>
+
+Contents of output2.txt:
+
+<i style="color: green">UEsDBBQAAAAAAEy8IVE3rlRbAgAAAAIAAAAGAAAAdDEudHh0dDFQSwMEFAAAAAAATrwhUY3/XcICAAAAAgAAAAYAAAB0Mi50eHR0MlBLAQIUABQAAAAAAEy8IVE3rlRbAgAAAAIAAAAGAAAAAAAAAAEAIAAAAAAAAAB0MS50eHRQSwECFAAUAAAAAABOvCFRjf9dwgIAAAACAAAABgAAAAAAAAABACAAAAAmAAAAdDIudHh0UEsFBgAAAAACAAIAaAAAAEwAAAAAAA==</i>
+
+The limitation of size of input file while encoding using certutil:
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-tlKMT_Puo0U/X1D8T1_6RDI/AAAAAAAAFb4/NbO38M2tu6wVuncuaD4_u4XOrD5oiKW_gCLcBGAsYHQ/s664/Too%2Bbig%2Bto%2Bencode%2Bfor%2Bfile%2Blength%2B74472684.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="284" data-original-width="664" src="https://1.bp.blogspot.com/-tlKMT_Puo0U/X1D8T1_6RDI/AAAAAAAAFb4/NbO38M2tu6wVuncuaD4_u4XOrD5oiKW_gCLcBGAsYHQ/s600/Too%2Bbig%2Bto%2Bencode%2Bfor%2Bfile%2Blength%2B74472684.png" width="600" /></a></div>
+
+Interesting stats about encoding found in webpages:
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-ivg5ECWlNTo/X1D8Thg-45I/AAAAAAAAFb0/QatiWsp-Z88a-c3WY_Q9RjvHfK52pPeiACLcBGAsYHQ/s600/Share%2Bof%2Bwebpages%2Bwith%2Bdifferent%2Bencodings.png" style="display: block; padding: 1em 0px; text-align: center;"><img alt="" border="0" data-original-height="353" data-original-width="600" src="https://1.bp.blogspot.com/-ivg5ECWlNTo/X1D8Thg-45I/AAAAAAAAFb0/QatiWsp-Z88a-c3WY_Q9RjvHfK52pPeiACLcBGAsYHQ/s600/Share%2Bof%2Bwebpages%2Bwith%2Bdifferent%2Bencodings.png" width="600" /></a></div>
+
+
+</pre>

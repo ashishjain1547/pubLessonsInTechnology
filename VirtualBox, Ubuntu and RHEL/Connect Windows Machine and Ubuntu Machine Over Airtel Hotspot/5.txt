@@ -1,0 +1,28 @@
+manju@manju-desktop:~/Desktop$ ping 192.168.1.103
+PING 192.168.1.103 (192.168.1.103) 56(84) bytes of data.
+64 bytes from 192.168.1.103: icmp_seq=110 ttl=128 time=3.71 ms
+64 bytes from 192.168.1.103: icmp_seq=111 ttl=128 time=5.60 ms
+64 bytes from 192.168.1.103: icmp_seq=112 ttl=128 time=5.98 ms
+64 bytes from 192.168.1.103: icmp_seq=113 ttl=128 time=3.79 ms
+64 bytes from 192.168.1.103: icmp_seq=114 ttl=128 time=4.48 ms
+64 bytes from 192.168.1.103: icmp_seq=115 ttl=128 time=8.06 ms
+64 bytes from 192.168.1.103: icmp_seq=116 ttl=128 time=10.5 ms
+64 bytes from 192.168.1.103: icmp_seq=117 ttl=128 time=164 ms
+64 bytes from 192.168.1.103: icmp_seq=118 ttl=128 time=5.08 ms
+64 bytes from 192.168.1.103: icmp_seq=119 ttl=128 time=217 ms
+64 bytes from 192.168.1.103: icmp_seq=120 ttl=128 time=30.9 ms
+64 bytes from 192.168.1.103: icmp_seq=121 ttl=128 time=5.03 ms
+64 bytes from 192.168.1.103: icmp_seq=122 ttl=128 time=217 ms
+64 bytes from 192.168.1.103: icmp_seq=123 ttl=128 time=4.62 ms
+64 bytes from 192.168.1.103: icmp_seq=124 ttl=128 time=11.9 ms
+64 bytes from 192.168.1.103: icmp_seq=125 ttl=128 time=6.16 ms
+64 bytes from 192.168.1.103: icmp_seq=126 ttl=128 time=5.97 ms
+64 bytes from 192.168.1.103: icmp_seq=127 ttl=128 time=6.92 ms
+64 bytes from 192.168.1.103: icmp_seq=128 ttl=128 time=9.06 ms
+64 bytes from 192.168.1.103: icmp_seq=129 ttl=128 time=8.81 ms
+64 bytes from 192.168.1.103: icmp_seq=130 ttl=128 time=165 ms
+64 bytes from 192.168.1.103: icmp_seq=131 ttl=128 time=6.27 ms
+^C
+--- 192.168.1.103 ping statistics ---
+131 packets transmitted, 22 received, 83.2061% packet loss, time 132459ms
+rtt min/avg/max/mdev = 3.708/41.218/217.431/71.696 ms

@@ -1,0 +1,201 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/follow-us-on-social-media.html",
+
+                success: function (result) {
+                    $("span.customTempCodeHolderForSocialMedia").html(result);
+                    $("div.customSocialMediaBtnsWrapper").html(
+                        $("span.customTempCodeHolderForSocialMedia div.customSocialMediaWrapper").html()
+                    );
+                }
+
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+
+    <style>
+        .customTempCodeHolderForSocialMedia {
+            display: none;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            white-space: -moz-pre-wrap;
+            white-space: -pre-wrap;
+            white-space: -o-pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<div class="customTemporaryCodeHolder"> </div>
+<span class="customTempCodeHolderForSocialMedia"> </span>
+
+<nav class="customDynamicNav"> </nav> <br />
+<div class="customSocialMediaBtnsWrapper"> </div>
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+
+<pre># Finding a file/folder with a string in its name.
+
+<div class="separator" style="clear: both;"><a href="https://1.bp.blogspot.com/-3xA8WRZLnfc/X0U9m-5W1OI/AAAAAAAAFY8/xfnf5MmJ1VE9rv5Apim-kbu34JzUct5MgCLcBGAsYHQ/s0/1b.png" style="display: block; padding: 1em 0; text-align: center;"><img alt="" border="0" data-original-height="401" data-original-width="522" src="https://1.bp.blogspot.com/-3xA8WRZLnfc/X0U9m-5W1OI/AAAAAAAAFY8/xfnf5MmJ1VE9rv5Apim-kbu34JzUct5MgCLcBGAsYHQ/s0/1b.png"/></a></div>
+
+Note:
+/s
+Lists every occurrence of the specified file name within the specified directory and all subdirectories.
+
+<b>Exploring "dir" documentation</b>
+
+<i style="color: blue;">C:\Users\Ashish Jain>help dir </i>
+<i style="color: green;">Displays a list of files and subdirectories in a directory.
+
+DIR [drive:][path][filename] [/A[[:]attributes]] [/B] [/C] [/D] [/L] [/N]
+  [/O[[:]sortorder]] [/P] [/Q] [/R] [/S] [/T[[:]timefield]] [/W] [/X] [/4]
+
+  [drive:][path][filename]
+              Specifies drive, directory, and/or files to list.
+
+  /A          Displays files with specified attributes.
+  attributes   D  Directories                R  Read-only files
+               H  Hidden files               A  Files ready for archiving
+               S  System files               I  Not content indexed files
+               L  Reparse Points             -  Prefix meaning not
+  /B          Uses bare format (no heading information or summary).
+  /C          Display the thousand separator in file sizes.  This is the
+              default.  Use /-C to disable display of separator.
+  /D          Same as wide but files are list sorted by column.
+  /L          Uses lowercase.
+  /N          New long list format where filenames are on the far right.
+  /O          List by files in sorted order.
+  sortorder    N  By name (alphabetic)       S  By size (smallest first)
+               E  By extension (alphabetic)  D  By date/time (oldest first)
+               G  Group directories first    -  Prefix to reverse order
+  /P          Pauses after each screenful of information.
+  /Q          Display the owner of the file.
+  /R          Display alternate data streams of the file.
+  /S          Displays files in specified directory and all subdirectories.
+  /T          Controls which time field displayed or used for sorting
+  timefield   C  Creation
+              A  Last Access
+              W  Last Written
+  /W          Uses wide list format.
+  /X          This displays the short names generated for non-8dot3 file
+              names.  The format is that of /N with the short name inserted
+              before the long name. If no short name is present, blanks are
+              displayed in its place.
+  /4          Displays four-digit years
+
+Switches may be preset in the DIRCMD environment variable.  Override
+preset switches by prefixing any switch with - (hyphen)--for example, /-W. </i>
+
+---   ---   ---   ---   ---
+
+# You can include files in the current or named directory plus all of its accessible subdirectories by using the /S option. This example displays all of the .WKS and .WK1 files in the D:\DATA directory and each of its subdirectories:
+
+<i style="color: blue;">dir /s d:\data\*.wks;*.wk1</i>
+
+---   ---   ---   ---   ---
+
+# Look for text files in D: drive containing the letter 'ACC' in the case-insensitive manner.
+<i style="color: blue;">dir /s D:\*ACC*.txt</i>
+
+OUTPUT:
+<i style="color: green;"> Directory of D:\Downloads\rw\jakarta-tomcat-8.0.35\logs
+30-Dec-16  02:05 PM            61,549 localhost_access_log.2016-10-06.txt
+...
+Directory of D:\Work Space\rw_new\temp\iTAP\licenses
+27-Jan-16  07:46 PM             1,536 javacc-license.txt
+               1 File(s)          1,536 bytes </i>
+
+---   ---   ---   ---   ---
+
+We have following directory structure in a "test" folder:
+
+<i style="color: blue;">C:\Users\Ashish Jain\OneDrive\Desktop\test>tree /f </i>
+<i style="color: green;">Folder PATH listing for volume Windows
+Volume serial number is 8139-90C0
+C:.
+│   3.txt
+│
+├───1
+│   └───a
+│           file.txt
+│
+└───2
+        file_2.txt </i>
+
+1. List everything in this directory:
+
+<i style="color: blue;">C:\Users\Ashish Jain\OneDrive\Desktop\test>dir /s/b</i>
+
+<i style="color: green;">C:\Users\Ashish Jain\OneDrive\Desktop\test\1
+C:\Users\Ashish Jain\OneDrive\Desktop\test\2
+C:\Users\Ashish Jain\OneDrive\Desktop\test\3.txt
+C:\Users\Ashish Jain\OneDrive\Desktop\test\1\a
+C:\Users\Ashish Jain\OneDrive\Desktop\test\1\a\file.txt
+C:\Users\Ashish Jain\OneDrive\Desktop\test\2\file_2.txt</i>
+
+2. List subdirectories of this directory:
+
+<i style="color: blue;">C:\Users\Ashish Jain\OneDrive\Desktop\test>dir /s/b /A:D</i>
+
+<i style="color: green;">C:\Users\Ashish Jain\OneDrive\Desktop\test\1
+C:\Users\Ashish Jain\OneDrive\Desktop\test\2
+C:\Users\Ashish Jain\OneDrive\Desktop\test\1\a</i>
+
+3. List files in this directory and subdirectories:
+
+<i style="color: blue;">C:\Users\Ashish Jain\OneDrive\Desktop\test>dir /s/b /A:-D</i>
+
+<i style="color: green;">C:\Users\Ashish Jain\OneDrive\Desktop\test\3.txt
+C:\Users\Ashish Jain\OneDrive\Desktop\test\1\a\file.txt
+C:\Users\Ashish Jain\OneDrive\Desktop\test\2\file_2.txt</i>
+
+Explanation for ‘dir /A:D’:
+
+<i style="color: blue;">D:\>dir /? </i>
+
+<i style="color: green;">Displays a list of files and subdirectories in a directory.
+
+DIR [drive:][path][filename] [/A[[:]attributes]] [/B] [/C] [/D] [/L] [/N]
+  [/O[[:]sortorder]] [/P] [/Q] [/R] [/S] [/T[[:]timefield]] [/W] [/X] [/4]
+
+  [drive:][path][filename]
+              Specifies drive, directory, and/or files to list.
+
+  /A          Displays files with specified attributes.
+  attributes   D  Directories                R  Read-only files
+               H  Hidden files               A  Files ready for archiving
+               S  System files               I  Not content indexed files
+               L  Reparse Points             -  Prefix meaning not </i>
+
+Another way of listing only subdirectories:
+
+<i style="color: blue;">C:\Users\Ashish Jain\OneDrive\Desktop\test>dir /s | find "\"</i>
+<i style="color: green;">
+ Directory of C:\Users\Ashish Jain\OneDrive\Desktop\test
+ Directory of C:\Users\Ashish Jain\OneDrive\Desktop\test\1
+ Directory of C:\Users\Ashish Jain\OneDrive\Desktop\test\1\a
+ Directory of C:\Users\Ashish Jain\OneDrive\Desktop\test\2</i>
+
+</pre>

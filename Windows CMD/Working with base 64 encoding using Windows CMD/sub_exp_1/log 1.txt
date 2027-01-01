@@ -1,0 +1,35 @@
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>FOR /F %%i IN (t.txt) DO ECHO %%i
+%%i was unexpected at this time.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>FOR /F %i IN (t.txt) DO ECHO %i
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO 1
+1
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO 2
+2
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO 3
+3
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO 45
+45
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO 678
+678
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO 9012
+9012
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>ECHO abcde
+abcde
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>
+
+
+
+
+https://stackoverflow.com/questions/155932/how-do-you-loop-through-each-line-in-a-text-file-using-a-windows-batch-file
+
+
+https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb490909(v=technet.10)?redirectedfrom=MSDN

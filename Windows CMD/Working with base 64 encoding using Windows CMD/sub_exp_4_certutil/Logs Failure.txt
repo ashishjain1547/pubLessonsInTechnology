@@ -1,0 +1,15 @@
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>hexdump
+'hexdump' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>base64
+'base64' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>cscvt
+'cscvt' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Ashish Jain\OneDrive\Desktop\exp>enca
+'enca' is not recognized as an internal or external command,
+operable program or batch file.

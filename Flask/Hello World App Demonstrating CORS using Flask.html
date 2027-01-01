@@ -1,0 +1,132 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+        src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+</head>
+<nav class="customDynamicNav">
+</nav>
+<div class="customTemporaryCodeHolder">
+</div>
+<br />
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+
+<div dir="ltr" style="text-align: left;" trbidi="on">
+    Here we will demostrate Cross-Orgin Resourse Sharing using Flask:<br />
+    <br />
+    1) First, we will write the server code in file "HelloWorldServer.py":<br />
+    <br />
+    from flask_cors import CORS, cross_origin<br />from flask import Flask<br />
+    app = Flask(__name__)<br />cors = CORS(app)<br />app.config['CORS_HEADERS'] = 'Content-Type'<br />
+    # POST<br />@app.route("/helloworld", methods = ['POST'])<br />@cross_origin()<br />def
+    helloWorld():<br />&nbsp;&nbsp;&nbsp; return "Hello World!"<br />
+    # GET<br />@app.route("/")<br />@cross_origin() # allow all origins all methods.<br />def
+    hello():<br />&nbsp;&nbsp;&nbsp; return "Hello, cross-origin-world!"<br />
+    if __name__ == "__main__":<br />&nbsp;&nbsp;&nbsp; app.run(host = "0.0.0.0", port = 5050)<br />
+    <br />
+    <div>
+        2.A.) Client code using Python in file "HelloWorldClient.py":<br />
+        <br />
+        import requests<br />
+        headers = {'content-type': 'application/json'}<br />
+        <br />
+        URL = "http://127.0.0.1:5050/helloworld"<br />r = requests.post(url = URL, data = {}, headers =
+        headers)<br />print("Response text: " + r.text)<br />
+        <br />
+        URL = "http://127.0.0.1:5050"<br />r = requests.get(url = URL, data = {}, headers =
+        headers)<br />print("Response text: " + r.text)<br />
+        <br />
+        <br /></div>
+    2.B.) Client code using JavaScript in file "HelloWorldClient.html":<br />
+    <br />
+    <div>
+        &lt;script
+        src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"&gt;&lt;/script&gt;<br />&lt;script&gt;<br />&nbsp;&nbsp;&nbsp;
+        $(document).ready(function () {<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        $.ajax({<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; url:
+        'http://127.0.0.1:5050/helloworld',<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        method: 'POST',<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; data:
+        {},<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; dataType: "text" /* json
+        */<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        })<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .done(function (response)
+        {<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        console.log(response);<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        })<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .fail(function (jqXHR,
+        textStatus, errorThrown)
+        {<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        alert("jqXHR: " +
+        JSON.stringify(jqXHR));<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; });<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        $.ajax({<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; url:
+        'http://127.0.0.1:5050/',<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; method:
+        'GET',<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        })<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .done(function (response)
+        {<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        console.log(response);<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        })<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .fail(function (jqXHR,
+        textStatus, errorThrown)
+        {<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        alert("jqXHR: " +
+        JSON.stringify(jqXHR));<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        });<br />&nbsp;&nbsp;&nbsp; });<br />&lt;/script&gt;<br />
+        <br /></div>
+    <div>
+        3) Start the server as follows:<br />
+        (base) C:\Users\ashish\Desktop&gt;python HelloWorldServer.py<br />
+        <br />
+        4A)</div>
+    <div>
+        Testing using Python:</div>
+    <div>
+        (base) C:\Users\ashish\Desktop&gt;python HelloWorldClient.py<br />
+        Response text: Hello World!<br />
+        Response text: Hello, cross-origin-world!</div>
+    <div>
+        <br /></div>
+    <div>
+        4B)</div>
+    <b></b><i></i><u></u><sub></sub><sup></sup><strike></strike>Testing using JavaScript in browser:<br />
+    Hit URL:&nbsp;<a
+        href="file:///C:/Users/ashish.jain50/Desktop/HelloWorldClient.html">file:///C:/Users/ashish/Desktop/HelloWorldClient.html</a><br />
+    <div
+        style="-webkit-text-stroke-width: 0px; background-color: transparent; color: black; font-family: Times New Roman; font-size: 16px; font-style: normal; font-variant: normal; font-weight: 400; letter-spacing: normal; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; margin-top: 0px; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; white-space: normal; word-spacing: 0px;">
+        Check response in browser console on page load or page refresh.</div>
+    <div
+        style="-webkit-text-stroke-width: 0px; background-color: transparent; color: black; font-family: Times New Roman; font-size: 16px; font-style: normal; font-variant: normal; font-weight: 400; letter-spacing: normal; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; margin-top: 0px; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; white-space: normal; word-spacing: 0px;">
+        <br /></div>
+    4C)<br />
+    For checking GET response using browser:<br />
+    Enter the URL in address bar:&nbsp;<a href="http://127.0.0.1:5050/">http://127.0.0.1:5050/</a><br />
+    The response on page: "<span
+        style="color: black; display: inline; float: none; font-family: &quot;times new roman&quot;; font-size: small; font-style: normal; font-weight: 400; letter-spacing: normal; text-indent: 0px; text-transform: none; white-space: normal; word-spacing: 0px;">Hello,
+        cross-origin-world!</span>"<b></b><i></i><u></u><sub></sub><sup></sup><strike></strike><br />
+    <div>
+        <br /></div>
+    <div>
+        Note:</div>
+    <div>
+        If you will try to access POST resource using GET request, you will the following message:<br />
+        """Method Not
+        Allowed<br />
+        The method is not allowed for the requested URL."""</div>
+    <br />
+</div>

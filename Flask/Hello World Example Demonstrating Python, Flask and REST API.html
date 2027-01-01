@@ -1,0 +1,147 @@
+<head>
+    <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: window.location.protocol + "//" + window.location.hostname + "/p/personal-posts-menu.html",
+                success: function (result) {
+                    $("div.customTemporaryCodeHolder").html(result);
+                    $("nav.customDynamicNav").html(
+                        $("div.customTemporaryCodeHolder nav.customBitsWilpMenu").html()
+                    );
+                }
+            });
+        }); 
+    </script>
+    <!-- Google AdSense Using Machine Learning Code -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({
+            google_ad_client: "ca-pub-3071098372371409",
+            enable_page_level_ads: true
+        });
+    </script>
+</head>
+<nav class="customDynamicNav">
+</nav>
+<div class="customTemporaryCodeHolder">
+</div>
+<br />
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+<div dir="ltr" style="text-align: left;" trbidi="on">
+    <br />
+    <div class="MsoNoSpacing">
+        <b style="mso-bidi-font-weight: normal;">Installation:<o:p></o:p></b></div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        Use the following pip command to do setup in terminal / Windows command prompt:<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        pip install flask, flask-restful<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        <b style="mso-bidi-font-weight: normal;">Python Script
+            “MyRESTAPIUsingPythonScript”:<o:p></o:p></b></div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        from flask import Flask, request<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        from flask_restful import Resource, Api<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        app = Flask(__name__)<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        api = Api(app)<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        class Tracks(Resource):<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;&nbsp;&nbsp; </span>def get(self):<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>result =
+        "Hello World"<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>return
+        result<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        api.add_resource(Tracks, '/tracks') # URL Route<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        if __name__ == '__main__':<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;&nbsp;&nbsp;&nbsp;
+        </span>app.run(port='5002')<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        <b style="mso-bidi-font-weight: normal;">Way to execute
+            Python Script:<o:p></o:p></b></div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        (base) C:\Users\ashish.jain\Desktop&gt;python
+        MyRESTAPIUsingPythonScript.py<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;</span>* Serving Flask
+        app "MyRESTAPIUsingPythonScript" (lazy loading)<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;</span>* Environment:
+        production<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;&nbsp; </span>WARNING: Do not
+        use the development server in a production environment.<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;&nbsp; </span>Use a production
+        WSGI server instead.<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;</span>* Debug mode: off<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span style="mso-spacerun: yes;">&nbsp;</span>* Running on
+        http://127.0.0.1:5002/ (Press CTRL+C to quit)<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        URL to hit:<o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <span class="MsoHyperlink"><a href="http://127.0.0.1:5002/tracks">http://127.0.0.1:5002/tracks</a></span>
+        <o:p></o:p>
+    </div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        <br /></div>
+    <div class="MsoNoSpacing">
+        Output:<o:p></o:p>
+    </div>
+    <br />
+    <a href="http://4.bp.blogspot.com/-x_uF0Jmplxs/XCuQoJ6mBLI/AAAAAAAADcw/BvJXINEOXdsJoAqy4ZHsjC4H-HhZYv0TACK4BGAYYCw/s1600/1.png"
+        imageanchor="1"><img border="0" src="https://4.bp.blogspot.com/-x_uF0Jmplxs/XCuQoJ6mBLI/AAAAAAAADcw/BvJXINEOXdsJoAqy4ZHsjC4H-HhZYv0TACK4BGAYYCw/s400/1.png" /></a>
+</div>

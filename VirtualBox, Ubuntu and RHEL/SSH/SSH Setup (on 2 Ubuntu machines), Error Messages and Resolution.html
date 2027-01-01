@@ -1,0 +1,219 @@
+<head>
+        <script crossorigin="anonymous" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
+                src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+
+        <!-- Google AdSense Using Machine Learning Code -->
+        <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+        <script>
+                (adsbygoogle = window.adsbygoogle || []).push({
+                        google_ad_client: "ca-pub-3071098372371409",
+                        enable_page_level_ads: true
+                });
+        </script>
+        <style>
+                pre {
+                        overflow-x: auto;
+                        white-space: pre-wrap;
+                        white-space: -moz-pre-wrap;
+                        white-space: -pre-wrap;
+                        white-space: -o-pre-wrap;
+                        word-wrap: break-word;
+                }
+
+                i.ib {
+                        color: blue;
+                }
+
+                i.ig {
+                        color: green;
+                }
+
+                i.ir {
+                        color: red;
+                }
+        </style>
+</head>
+<!-- End of 'Personal Posts Menu Template For Copy-Paste'. It started from the top of the page from <HEAD> tag. -->
+<pre><h1>System 1: ashishlaptop</h1>
+
+(base) ashish@ashish-Lenovo-ideapad-130-15IKB:~$ ifconfig
+<i class="ig">
+enp1s0: flags=4099&lt;UP,BROADCAST,MULTICAST>  mtu 1500
+        ether 9c:5a:44:09:35:ee  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73&lt;UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10&lt;host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 375  bytes 45116 (45.1 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 375  bytes 45116 (45.1 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+wlp2s0: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.131  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 fe80::5154:e768:24e1:aece  prefixlen 64  scopeid 0x20&lt;link>
+        inet6 2401:4900:47f6:d7d1:b724:d299:1a51:567  prefixlen 64  scopeid 0x0&lt;global>
+        inet6 2401:4900:47f6:d7d1:239a:fc2d:c994:6e54  prefixlen 64  scopeid 0x0&lt;global>
+        ether b0:fc:36:e5:ad:11  txqueuelen 1000  (Ethernet)
+        RX packets 7899  bytes 8775440 (8.7 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 5299  bytes 665165 (665.1 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0</i>
+
+(base) ashish@ashish-Lenovo-ideapad-130-15IKB:~$ hostname
+<i class="ig">ashish-Lenovo-ideapad-130-15IKB</i>
+
+<h2>To Change The Hostname</h2>
+
+(base) ashish@ashish-Lenovo-ideapad-130-15IKB:~$ sudo nano /etc/hostname
+(base) ashish@ashish-Lenovo-ideapad-130-15IKB:~$ cat /etc/hostname
+ashishlaptop
+
+<h3>System restart required at this point for new hostname to reflect everywhere.</h3>
+
+<h2>To Setup Addressing of Connected Nodes and Their IP Addresses</h2>
+
+<h3>Original File Contents</h3>
+
+<i class="ib">
+(base) ashish@ashishlaptop:~$ cat /etc/hosts
+127.0.0.1	localhost
+127.0.1.1	ashish-Lenovo-ideapad-130-15IKB
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters</i>
+
+<h3>File "/etc/hosts" After Change</h3>
+
+(base) ashish@ashishlaptop:~$ sudo nano /etc/hosts
+(base) ashish@ashishlaptop:~$ cat /etc/hosts
+192.168.1.131	ashishlaptop
+192.168.1.106	ashishdesktop
+
+<h3>Checking Connectivity With The Other Machine</h3>
+
+(base) ashish@ashishlaptop:~$ ping 192.168.1.106
+
+<i class="ig">
+PING 192.168.1.106 (192.168.1.106) 56(84) bytes of data.
+64 bytes from 192.168.1.106: icmp_seq=1 ttl=64 time=5.51 ms
+64 bytes from 192.168.1.106: icmp_seq=2 ttl=64 time=115 ms
+64 bytes from 192.168.1.106: icmp_seq=3 ttl=64 time=4.61 ms
+64 bytes from 192.168.1.106: icmp_seq=4 ttl=64 time=362 ms
+64 bytes from 192.168.1.106: icmp_seq=5 ttl=64 time=179 ms
+64 bytes from 192.168.1.106: icmp_seq=6 ttl=64 time=4.53 ms
+^C
+--- 192.168.1.106 ping statistics ---
+6 packets transmitted, 6 received, 0% packet loss, time 5012ms
+rtt min/avg/max/mdev = 4.525/111.739/361.954/129.976 ms </i>
+
+<h1>System 2: ashishdesktop</h1>
+
+(base) ashish@ashishdesktop:~$ ifconfig
+<i class="ig">
+ens33: flags=4099&lt;UP,BROADCAST,MULTICAST>  mtu 1500
+        ether 00:e0:4c:3c:16:6b  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73&lt;UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10&lt;host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 317  bytes 33529 (33.5 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 317  bytes 33529 (33.5 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+wlx00e02d420fcb: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.106  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 2401:4900:47f6:d7d1:3cc9:20f6:af75:bb28  prefixlen 64  scopeid 0x0&lt;global>
+        inet6 2401:4900:47f6:d7d1:73e6:fca0:4452:382  prefixlen 64  scopeid 0x0&lt;global>
+        inet6 fe80::1cdd:53e7:d13a:4f52  prefixlen 64  scopeid 0x20&lt;link>
+        ether 00:e0:2d:42:0f:cb  txqueuelen 1000  (Ethernet)
+        RX packets 42484  bytes 56651709 (56.6 MB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 28763  bytes 3324595 (3.3 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0</i>
+
+(base) ashish@ashishdesktop:~$ hostname
+<i class="ig">ashishdesktop</i>
+
+<h2>Original Contents of File "/etc/hosts"</h2>
+
+<i class="ib">
+(base) ashish@ashishdesktop:~$ cat /etc/hosts
+127.0.0.1	localhost
+127.0.1.1	ashishdesktop
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+</i>
+
+<h2>Modified Contents of "/etc/hosts"</h2>
+
+<i class="ig">(base) ashish@ashishdesktop:~$ sudo nano /etc/hosts
+(base) ashish@ashishdesktop:~$ cat /etc/hosts
+192.168.1.106	ashishdesktop
+192.168.1.131	ashishlaptop
+</i>
+
+<h1>SSH Commands</h1>
+
+<h2>First: Follow steps 1 to 7 on every node.</h2>
+1) sudo apt-get install openssh-server openssh-client
+2) sudo iptables -A INPUT -p tcp --dport ssh -j ACCEPT
+3) Use the network adapter 'NAT' in the Guest OS settings, and create a new port forwarding rule "SSH" for port 22.
+4) sudo reboot
+5) ssh-keygen -t rsa -f ~/.ssh/id_rsa -P ""
+6) sudo service ssh stop
+7) sudo service ssh start
+
+<h2>Second: After 'First' is done, follow steps 8 to 10 on every node. </h2>
+8) ssh-copy-id -i ~/.ssh/id_rsa.pub ashish@master
+9) ssh-copy-id -i ~/.ssh/id_rsa.pub ashish@slave1
+10) ssh-copy-id -i ~/.ssh/id_rsa.pub ashish@slave2
+
+<h1>Error Messages And Resolutions</h1>
+
+<h2>Error 1: Port 22: Connection refused</h2>
+
+<i class="ir">
+(base) ashish@ashishlaptop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ashish@ashishdesktop
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ashish/.ssh/id_rsa.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+
+/usr/bin/ssh-copy-id: ERROR: ssh: connect to host ashishdesktop port 22: Connection refused</i>
+
+<h3>Resolution</h3>
+
+First follow SSH steps 1 to 7 on both the machines.
+
+<h2>Error 2: Could not resolve hostname ashishlaptop</h2>
+
+<i class="ir">(base) ashish@ashishdesktop:~$ ssh-copy-id -i ~/.ssh/id_rsa.pub ashish@ashishlaptop
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/ashish/.ssh/id_rsa.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+
+/usr/bin/ssh-copy-id: ERROR: ssh: Could not resolve hostname ashishlaptop: Temporary failure in name resolution</i>
+
+<h3>Resolution</h3>
+
+Modify contents of two files "/etc/hostname" and "/etc/hosts" as shown above as the starting activity for this task.
+</pre>
+<span style="display: none">Tags: Technology,Linux,SSH,</span>
